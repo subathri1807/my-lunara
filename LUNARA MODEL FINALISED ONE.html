@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🌸 Menstrual Health & Wellness Assistant 🌸</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #fff0f5, #ffe6f0);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+      margin: 20px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .slide {
+      display: none;
+      animation: fadeIn 0.8s ease-in-out;
+      width: 100%;
+      text-align: center;
+    }
+    
+    .active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .app-header {
+      font-size: 1.8rem;
+      color: #ff1493;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 3px solid #ffe6f0;
+      line-height: 1.3;
+      text-align: center;
+      width: 100%;
+    }
+    
+    .welcome-icon {
+      font-size: 3.5rem;
+      margin: 15px 0;
+      animation: bounce 2s infinite;
+    }
+    
+    .feature-card {
+      background: #fff5f8;
+      border-radius: 15px;
+      padding: 18px;
+      margin: 12px 0;
+      border-left: 5px solid #ff69b4;
+      text-align: left;
+      width: 100%;
+    }
+    
+    .feature-icon {
+      font-size: 1.4rem;
+      margin-right: 10px;
+    }
+    
+    button {
+      margin-top: 20px;
+      padding: 15px 25px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(45deg, #ff69b4, #ff1493);
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.3s, box-shadow 0.3s;
+      font-weight: bold;
+    }
+    
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+    }
+    
+    .progress-bar {
+      height: 6px;
+      background: #ffe6f0;
+      border-radius: 3px;
+      margin: 20px 0;
+      overflow: hidden;
+      width: 100%;
+    }
+    
+    .progress {
+      height: 100%;
+      background: linear-gradient(45deg, #ff69b4, #ff1493);
+      border-radius: 3px;
+      transition: width 0.5s;
+    }
+    
+    p {
+      font-size: 1.1rem;
+      margin: 15px 0;
+      color: #333;
+      line-height: 1.5;
+      text-align: center;
+      width: 100%;
+    }
+    
+    select, input {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      margin-top: 10px;
+      border: 2px solid #ffe6f0;
+      border-radius: 10px;
+      box-sizing: border-box;
+    }
+    
+    h3 {
+      margin-top: 15px;
+      color: #ff1493;
+      font-size: 1.3rem;
+      text-align: center;
+      width: 100%;
+    }
+    
+    ul {
+      text-align: left;
+      margin: 10px 0;
+      padding-left: 20px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    
+    li {
+      margin: 8px 0;
+      line-height: 1.4;
+    }
+    
+    .info-box {
+      background: #ffe6f0;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      text-align: left;
+      font-size: 0.95rem;
+      width: 100%;
+    }
+    
+    .results-container {
+      max-height: 60vh;
+      overflow-y: auto;
+      padding: 10px;
+      margin: 15px 0;
+      width: 100%;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+
+    /* Mobile-specific improvements */
+    @media (max-width: 600px) {
+      body {
+        padding: 15px;
+        align-items: center;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+      }
+      
+      .container {
+        padding: 20px 15px;
+        margin: 10px 0;
+        max-height: 90vh;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      
+      .app-header { 
+        font-size: 1.5rem; 
+        margin-bottom: 15px;
+      }
+      
+      .welcome-icon { 
+        font-size: 2.8rem; 
+        margin: 10px 0;
+      }
+      
+      p { 
+        font-size: 1rem; 
+        margin: 12px 0;
+      }
+      
+      button { 
+        font-size: 1rem; 
+        padding: 14px 20px;
+        margin-top: 15px;
+      }
+      
+      select, input { 
+        font-size: 1rem; 
+        padding: 12px;
+      }
+      
+      h3 { 
+        font-size: 1.2rem; 
+        margin-top: 12px;
+      }
+      
+      ul { 
+        font-size: 0.95rem; 
+      }
+      
+      .feature-card {
+        padding: 15px;
+        margin: 10px 0;
+      }
+      
+      .results-container {
+        max-height: 50vh;
+        padding: 5px;
+      }
+      
+      .slide {
+        display: none;
+        width: 100%;
+        text-align: center;
+      }
+      
+      .active {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+      }
+    }
+
+    /* For very small screens */
+    @media (max-width: 350px) {
+      .app-header { 
+        font-size: 1.3rem; 
+      }
+      
+      .container {
+        padding: 15px 10px;
+      }
+      
+      button {
+        padding: 12px 15px;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Slide 1: Welcome Screen -->
+  <div class="slide active" id="welcomeSlide">
+    <h1 class="app-header">🌸 Menstrual Health & Wellness Assistant 🌸</h1>
+    <div class="welcome-icon">🌸</div>
+    <p>Let's create your personalized menstrual wellness plan together. Your journey to better health starts here!</p>
+    <button onclick="nextSlide()">Start My Journey</button>
+  </div>
+
+  <!-- Slide 2: App Features -->
+  <div class="slide" id="featuresSlide">
+    <h1 class="app-header">🌸 Menstrual Health & Wellness Assistant 🌸</h1>
+    
+    <div class="feature-card">
+      <span class="feature-icon">📊</span>
+      <strong>Personalized Analysis</strong>
+      <p style="margin-top: 8px; color: #666;">Understand your unique cycle patterns and symptoms</p>
+    </div>
+    
+    <div class="feature-card">
+      <span class="feature-icon">🍎</span>
+      <strong>Customized Nutrition</strong>
+      <p style="margin-top: 8px; color: #666;">Food recommendations tailored to your specific needs</p>
+    </div>
+    
+    <div class="feature-card">
+      <span class="feature-icon">💡</span>
+      <strong>Expert Insights</strong>
+      <p style="margin-top: 8px; color: #666;">Practical tips for managing symptoms and improving wellness</p>
+    </div>
+    
+    <button onclick="nextSlide()">Continue</button>
+  </div>
+
+  <!-- Slide 3: Personalization Start -->
+  <div class="slide" id="personalizeSlide">
+    <h1 class="app-header">🌸 Menstrual Health & Wellness Assistant 🌸</h1>
+    <div class="welcome-icon">💝</div>
+    <p>To create your perfect wellness plan, I'll ask you about your cycle patterns and symptoms. This helps me understand your unique needs.</p>
+    <p style="font-style: italic; color: #ff69b4; margin: 15px 0;">
+      Your information is private and secure.
+    </p>
+    <button onclick="startQuestions()">Begin Personalization</button>
+  </div>
+
+  <!-- Question Slides -->
+  <div class="slide">
+    <h1 class="app-header">🌸 Menstrual Health & Wellness Assistant 🌸</h1>
+    <div class="progress-bar">
+      <div class="progress" style="width: 8%"></div>
+    </div>
+    <h3>Cycle Information</h3>
+    <p>Enter your average cycle length (in days):</p>
+    <input type="number" id="cycle_length" placeholder="e.g., 28">
+    <button onclick="nextSlide()">Next</button>
+  </div>
+
+  <div class="slide">
+    <h1 class="app-header">🌸 Menstrual Health & Wellness Assistant 🌸</h1>
+    <div class="progress-bar">
+      <div class="progress" style="width: 16%"></div>
+    </div>
+    <h3>Cycle Regularity</h3>
+    <p>Is your cycle type regular or irregular?</p>
+    <select id="cycle_type">
+      <option value="regular">Regular</option>
+      <option value="irregular">Irregular</option>
+    </select>
+    <button onclick="nextSlide()">Next</button>
+  </div>
+
+  <div class="slide">
+    <h1 class="app-header">🌸 Menstrual Health & Wellness Assistant 🌸</h1>
+    <div class="progress-bar">
+      <div class="progress" style="width: 24%"></div>
+    </div>
+    <h3>Flow Type</h3>
+    <p>Flow type:</p>
+    <select id="flow">
+      <option value="light">Light</option>
+      <option value="moderate">Moderate</option>
+      <option value="heavy">Heavy</option>
+    </select>
+    <button onclick="nextSlide()">Next</button>
+  </div>
+
+  <div class="slide">
+    <h1 class="app-header">🌸 Menstrual Health & Wellness Assistant 🌸</h1>
+    <div class="progress-bar">
+      <div class="progress" style="width: 32%"></div>
+    </div>
+    <h3>Menstrual Pain</h3>
+    <p>Do you have menstrual pain?</p>
+    <select id="pain">
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
+    </select>
+    <button onclick="nextSlide()">Next</button>
+  </div>
+
+  <div class="slide">
+    <h1 class="app-header">🌸 Menstrual Health & Wellness Assistant 🌸</h1>
+    <div class="progress-bar">
+      <div class="progress" style="width: 40%"></div>
+    </div>
+    <h3>Bloating</h3>
+    <p>Do you experience bloating?</p>
+    <select id="bloating">
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
+    </select>
+    <button onclick="nextSlide()">Next</button>
+  </div>
+
+  <div class="slide">
+    <h1 class="app-header">🌸 Menstrual Health & Wellness Assistant 🌸</h1>
+    <div class="progress-bar">
+      <div class="progress" style="width: 48%"></div>
+    </div>
+    <h3>Headache or Migraine</h3>
+    <p>Headache or Migraine?</p>
+    <select id="headache">
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
+    </select>
+    <button onclick="nextSlide()">Next</button>
+  </div>
+
+  <div class="slide">
+    <h1 class="app-header">🌸 Menstrual Health & Wellness Assistant 🌸</h1>
+    <div class="progress-bar">
+      <div class="progress" style="width: 56%"></div>
+    </div>
+    <h3>Breast Tenderness</h3>
+    <p>Breast tenderness?</p>
+    <select id="breast_tenderness">
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
+    </select>
+    <button onclick="nextSlide()">Next</button>
+  </div>
+
+  <div class="slide">
+    <h1 class="app-header">🌸 Menstrual Health & Wellness Assistant 🌸</h1>
+    <div class="progress-bar">
+      <div class="progress" style="width: 64%"></div>
+    </div>
+    <h3>Digestive Changes</h3>
+    <p>Digestive changes?</p>
+    <select id="digestive">
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
+    </select>
+    <button onclick="nextSlide()">Next</button>
+  </div>
+
+  <div class="slide">
+    <h1 class="app-header">🌸 Menstrual Health & Wellness Assistant 🌸</h1>
+    <div class="progress-bar">
+      <div class="progress" style="width: 72%"></div>
+    </div>
+    <h3>Fatigue</h3>
+    <p>Do you feel fatigued?</p>
+    <select id="fatigue">
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
+    </select>
+    <button onclick="nextSlide()">Next</button>
+  </div>
+
+  <div class="slide">
+    <h1 class="app-header">🌸 Menstrual Health & Wellness Assistant 🌸</h1>
+    <div class="progress-bar">
+      <div class="progress" style="width: 80%"></div>
+    </div>
+    <h3>Appetite Changes</h3>
+    <p>Changes in appetite?</p>
+    <select id="appetite">
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
+    </select>
+    <button onclick="nextSlide()">Next</button>
+  </div>
+
+  <div class="slide">
+    <h1 class="app-header">🌸 Menstrual Health & Wellness Assistant 🌸</h1>
+    <div class="progress-bar">
+      <div class="progress" style="width: 88%"></div>
+    </div>
+    <h3>Acne or Breakouts</h3>
+    <p>Acne or breakouts?</p>
+    <select id="acne">
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
+    </select>
+    <button onclick="nextSlide()">Next</button>
+  </div>
+
+  <div class="slide">
+    <h1 class="app-header">🌸 Menstrual Health & Wellness Assistant 🌸</h1>
+    <div class="progress-bar">
+      <div class="progress" style="width: 96%"></div>
+    </div>
+    <h3>Sleep Disturbance</h3>
+    <p>Sleep disturbance?</p>
+    <select id="sleep">
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
+    </select>
+    <button onclick="showResults()">Get My Recommendations</button>
+  </div>
+
+  <!-- Results -->
+  <div class="slide" id="results">
+    <h1 class="app-header">🌸 Menstrual Health & Wellness Assistant 🌸</h1>
+    <div class="welcome-icon">✨</div>
+    <h3>Your Personalized Recommendations</h3>
+    
+    <div class="results-container">
+      <h4 style="color: #ff1493; margin: 15px 0 10px 0;">✅ Recommended Foods (with %)</h4>
+      <ul id="recommended"></ul>
+
+      <h4 style="color: #ff1493; margin: 20px 0 10px 0;">❌ Not Recommended Foods</h4>
+      <ul id="notRecommended"></ul>
+
+      <!-- Irregular Period Info -->
+      <div id="irregularInfo" class="info-box" style="display:none; margin-top: 20px;">
+        <h4 style="color: #ff1493; margin-bottom: 10px;">⚠️ Possible Reasons for Irregular Periods</h4>
+        <ul>
+          <li>Stress and anxiety</li>
+          <li>Hormonal imbalance (PCOS, thyroid issues)</li>
+          <li>Sudden weight gain or loss</li>
+          <li>Poor nutrition or unhealthy diet</li>
+          <li>Lack of proper sleep</li>
+        </ul>
+
+        <h4 style="color: #ff1493; margin: 15px 0 10px 0;">💡 Solutions to Maintain Regular Periods</h4>
+        <ul>
+          <li>Maintain a balanced diet with iron, calcium, and omega-3 rich foods</li>
+          <li>Exercise regularly (yoga, walking, light cardio)</li>
+          <li>Practice stress management (meditation, deep breathing)</li>
+          <li>Ensure 7–8 hours of quality sleep</li>
+          <li>Avoid excess caffeine, alcohol, and junk foods</li>
+          <li>Track your cycles to observe patterns and changes</li>
+          <li>Consult a doctor if irregularity persists</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="margin: 20px 0 15px 0;">✨ Take care of your health and well-being! ✨</p>
+    <button onclick="restartApp()">Start Over</button>
+  </div>
+</div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+const progress = document.querySelector(".progress");
+const userData = {};
+
+function nextSlide() {
+  slides[currentSlide].classList.remove("active");
+  currentSlide++;
+  
+  // Update progress bar for question slides (slides 3+)
+  if (currentSlide >= 3) {
+    const questionSlides = slides.length - 4; // Subtract welcome, features, personalization, and results
+    const progressPercent = ((currentSlide - 2) / questionSlides) * 100;
+    progress.style.width = Math.min(progressPercent, 100) + '%';
+  }
+  
+  slides[currentSlide].classList.add("active");
+  
+  // Scroll to top when changing slides on mobile
+  window.scrollTo(0, 0);
+}
+
+function startQuestions() {
+  nextSlide(); // Move to first question
+}
+
+function showResults() {
+  // Collect inputs
+  userData.cycle_length = document.getElementById("cycle_length").value;
+  userData.cycle_type = document.getElementById("cycle_type").value;
+  userData.flow = document.getElementById("flow").value;
+  userData.pain = document.getElementById("pain").value;
+  userData.bloating = document.getElementById("bloating").value;
+  userData.headache = document.getElementById("headache").value;
+  userData.breast_tenderness = document.getElementById("breast_tenderness").value;
+  userData.digestive = document.getElementById("digestive").value;
+  userData.fatigue = document.getElementById("fatigue").value;
+  userData.appetite = document.getElementById("appetite").value;
+  userData.acne = document.getElementById("acne").value;
+  userData.sleep = document.getElementById("sleep").value;
+
+  // Use Map to avoid duplicates
+  let recommendedMap = new Map();
+  let notRecommendedSet = new Set();
+
+  function addFoods(foodList, percent) {
+    foodList.forEach(food => {
+      if (!recommendedMap.has(food) || recommendedMap.get(food) < percent) {
+        recommendedMap.set(food, percent);
+      }
+    });
+  }
+
+  function addNotRecommended(list) {
+    list.forEach(item => notRecommendedSet.add(item));
+  }
+
+  // Cycle type
+  if (userData.cycle_type === "irregular") {
+    addFoods(["Flax Seeds", "Whole Grains", "Berries"], 85);
+    addNotRecommended(["Excess Sugar", "Processed Foods"]);
+    document.getElementById("irregularInfo").style.display = "block"; 
+  } else {
+    document.getElementById("irregularInfo").style.display = "none"; 
+  }
+
+  // Flow
+  if (userData.flow === "heavy") {
+    addFoods(["Spinach", "Lentils", "Red Meat"], 90);
+  } else if (userData.flow === "light") {
+    addFoods(["Apples", "Bananas", "Brown Rice"], 70);
+  }
+
+  // Pain
+  if (userData.pain === "yes") {
+    addFoods(["Pumpkin Seeds", "Almonds", "Dark Chocolate"], 80);
+    addNotRecommended(["Fried Chicken", "Chips", "Pizza"]);
+  }
+
+  // Bloating
+  if (userData.bloating === "yes") {
+    addFoods(["Ginger Tea", "Cucumber", "Papaya"], 75);
+    addNotRecommended(["Pickles", "Packaged Soups"]);
+  }
+
+  // Headache
+  if (userData.headache === "yes") {
+    addFoods(["Salmon", "Chia Seeds", "Walnuts"], 85);
+    addNotRecommended(["Coffee", "Energy Drinks"]);
+  }
+
+  // Breast tenderness
+  if (userData.breast_tenderness === "yes") {
+    addFoods(["Sunflower Seeds", "Avocado", "Spinach"], 80);
+    addNotRecommended(["Cola", "Espresso"]);
+  }
+
+  // Digestive
+  if (userData.digestive === "yes") {
+    addFoods(["Yogurt", "Kefir", "Kimchi"], 78);
+    addNotRecommended(["French Fries", "Fried Rice"]);
+  }
+
+  // Fatigue
+  if (userData.fatigue === "yes") {
+    addFoods(["Eggs", "Chicken", "Dates"], 82);
+    addNotRecommended(["Donuts", "Sugary Drinks"]);
+  }
+
+  // Appetite
+  if (userData.appetite === "yes") {
+    addFoods(["Oats", "Vegetable Soup", "Nuts"], 70);
+    addNotRecommended(["Cheeseburger", "Pasta with Cream Sauce"]);
+  }
+
+  // Acne
+  if (userData.acne === "yes") {
+    addFoods(["Pumpkin Seeds", "Cashews", "Quinoa"], 77);
+    addNotRecommended(["Candy", "Pastries"]);
+  }
+
+  // Sleep
+  if (userData.sleep === "yes") {
+    addFoods(["Chamomile Tea", "Kiwi", "Warm Milk"], 72);
+    addNotRecommended(["Late-night Coffee", "Cola"]);
+  }
+
+  // Show results
+  slides[currentSlide].classList.remove("active");
+  document.getElementById("results").classList.add("active");
+
+  // Render foods (unique only)
+  document.getElementById("recommended").innerHTML = Array.from(recommendedMap.entries())
+    .map(([food, percent]) => `<li>${food} - <b>${percent}%</b></li>`)
+    .join("");
+
+  document.getElementById("notRecommended").innerHTML = Array.from(notRecommendedSet)
+    .map(r => `<li>${r}</li>`)
+    .join("");
+    
+  // Scroll to top when showing results
+  window.scrollTo(0, 0);
+}
+
+function restartApp() {
+  currentSlide = 0;
+  slides.forEach(slide => slide.classList.remove("active"));
+  slides[0].classList.add("active");
+  document.getElementById("recommended").innerHTML = "";
+  document.getElementById("notRecommended").innerHTML = "";
+  document.getElementById("irregularInfo").style.display = "none";
+  // Reset all inputs
+  document.querySelectorAll("input, select").forEach(el => el.value = "");
+  // Reset progress bar
+  progress.style.width = "0%";
+  // Scroll to top
+  window.scrollTo(0, 0);
+}
+
+// Add smooth transitions and mobile optimizations
+document.addEventListener('DOMContentLoaded', function() {
+  // Ensure proper mobile viewport handling
+  const viewport = document.querySelector('meta[name="viewport"]');
+  if (viewport) {
+    viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
+  }
+});
+</script>
+
+</body>
+</html>
